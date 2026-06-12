@@ -106,7 +106,45 @@ compost rescan --seed data-hub         # cross-session similarity scan → AI co
 
 AI/agent-authored artifacts carry `--ai` provenance and surface as `[draft]`.
 
-## 7. Endorse and trace
+## 7. Codebooks & categories
+
+A **codebook** is the interpretive lens a code belongs to — its declared stance (inductive, deductive, in-vivo, framework). Two researchers can code one corpus under different lenses and stay comparable; agreement and saturation are measured *per frame*. Every code lives in a codebook (the implicit `CB-primary` if you don't say otherwise), and is namespaced by it on disk: `C-<codebook>/<code>` at `codebook/<codebook>/<code>.md`. A bare `C-<code>` still works everywhere as a shorthand.
+
+```sh
+# declare a lens, then code into it
+compost codebook new epistemology --stance framework --seed data-hub
+compost create code --name situated-knowledge --definition "standpoint shapes the claim" \
+  --codebook epistemology --evidence H-003 --seed data-hub
+# → id C-epistemology/situated-knowledge
+
+# scope analysis to one frame
+compost saturate --codebook epistemology --seed data-hub
+compost agreement --codebook epistemology --seed data-hub
+```
+
+**Categories** are the second-cycle / pattern-coding tier: a codebook-internal grouping of codes (with a definition), each code having one `is_primary` home plus optional axial links.
+
+```sh
+compost category new agency --definition "who gets to act" --codebook epistemology --seed data-hub
+compost category link C-situated-knowledge agency --seed data-hub
+compost category suggest --seed data-hub        # AI-proposed categories (code-centroid clustering) → [draft]
+```
+
+**Themes** rest on a heterogeneous evidence set — codes, categories, or both — and may span lenses:
+
+```sh
+compost create theme --name knowing-as-acting \
+  --summary "Situated knowledge and agency co-constitute the claim" \
+  --evidence code:C-epistemology/situated-knowledge,category:CAT-agency --seed data-hub
+
+# a cross-lens theme must cite evidence from ≥2 codebooks
+compost create theme --name bridge --summary "…" --cross-lens \
+  --evidence code:C-epistemology/situated,code:C-primary/distrust --seed data-hub
+```
+
+Existing pre-codebook seeds keep working unchanged; to adopt the namespaced id form on disk, run `compost codebook migrate-ids` (dry-run first) and then `compost reindex --vectors`.
+
+## 8. Endorse and trace
 
 Nothing AI-authored is promoted into exports until a researcher endorses it:
 
@@ -120,7 +158,7 @@ compost endorse C-distrust-of-automation --seed data-hub
 
 `endorse` accepts an artifact id (`H-NNN` / `C-slug` / `T-slug`), a SHA256 prefix, or a `latest:<kind>=<seed>` ref. A second endorse by the same researcher is a no-op.
 
-## 8. Export
+## 9. Export
 
 ```sh
 compost export Seeds/data-hub/sessions/S001/transcript.json --format csv --out out.csv
@@ -142,8 +180,8 @@ See the [agent integration tutorial](https://github.com/they-juanreina/compost/b
 
 ## What's not here yet
 
-- `compost serve` (web UI), `query`, and `synthesize` are stubs — the web UI is the v0.2 milestone.
+- `compost serve` (web UI), `query`, and `synthesize` are stubs — the web UI is the next milestone.
+- `compost codebook merge | fork | import` are stubs; the qualified-id foundation they build on shipped in v0.2.0 (tracked in #269).
 - The cross-encoder rerank stage is implemented and tested but has no CLI caller yet; `search`/`chat` return RRF-fused results directly.
-- `compost reindex --vectors` reports "not yet wired" — the LanceDB index is rebuilt automatically by `compost watch`.
 
 Next: the [CLI Reference](CLI-Reference) for every command, or [FAQ and Troubleshooting](FAQ-and-Troubleshooting) if something misbehaves.

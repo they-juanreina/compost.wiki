@@ -23,7 +23,7 @@ The artifact was AI-suggested and hasn't been endorsed by a researcher yet. `com
 Your material and artifacts live as plain files under `Seeds/<name>/`. Derived state (config, event log, search index) lives in `.compost/` and can be rebuilt with `compost reindex`.
 
 **Is there a web UI?**
-Not yet — the transcript player, drag-to-highlight, and theme board are the v0.2 milestone. Today the surfaces are the CLI and the Claude Code / Cowork plugin.
+Not yet — the transcript player, drag-to-highlight, and theme board are an upcoming milestone. Today the surfaces are the CLI and the Claude Code / Cowork plugin.
 
 ## Troubleshooting
 

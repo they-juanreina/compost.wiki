@@ -20,6 +20,7 @@ Runs on your machine. **No API key required** — the filesystem is canonical, e
 | [Your First Study](Your-First-Study) | **Start here if you're new to the terminal** — a 30-minute walkthrough ingesting a real (CC-licensed) Donna Haraway interview |
 | [Installation and Setup](Installation-and-Setup) | Installing the CLI, the guided `compost setup`, the Claude Code / Cowork plugin |
 | [Usage Guide](Usage-Guide) | The full workflow with worked examples: seed → ingest → transcribe → search → highlight → code → theme → endorse → export |
+| [Replication Study — Edges and Ecotones](Replication-Study-Edges-and-Ecotones) | An advanced, **reproducible** study: two interpretive lenses over one Haraway interview — and compost's cross-team test protocol |
 | [CLI Reference](CLI-Reference) | Every command at a glance |
 | [FAQ and Troubleshooting](FAQ-and-Troubleshooting) | Common errors and how to fix them |
 | [Contributing](Contributing) | Dev setup, tests, code style, how to file issues |
@@ -37,6 +38,6 @@ compost chat "¿por qué desconfían de las alertas?" --seed sample --human
 
 ## Status
 
-**v0.1** is feature-complete: ingest, native + Docker transcription, legacy document ingest, local embeddings (Ollama + LanceDB), hybrid retrieval (BM25 + dense vectors via RRF), grounded chat with enforced citations, three-actor provenance, the Claude Code plugin, and the `compost setup` doctor. The web UI (transcript player, drag-to-highlight, theme board) is the v0.2 milestone.
+**v0.2.0** adds the **codebook & category data model** on top of the v0.1 harness: codes belong to declared interpretive lenses (codebooks), group into second-cycle categories, and ground themes through a heterogeneous {code|category} evidence set — with codebook-scoped agreement/saturation and codebook-filtered retrieval. The v0.1 base is feature-complete: ingest, native + Docker transcription, legacy document ingest, local embeddings (Ollama + LanceDB), hybrid retrieval (BM25 + dense vectors via RRF), grounded chat with enforced citations, three-actor provenance, the Claude Code plugin, and the `compost setup` doctor. The web UI (transcript player, drag-to-highlight, theme board) is the next milestone.
 
 See the [ROADMAP](https://github.com/they-juanreina/compost/blob/main/ROADMAP.md) for the full design and milestone breakdown. Licensed under [MIT](https://github.com/they-juanreina/compost/blob/main/LICENSE).

@@ -22,7 +22,7 @@ Requirements: **Node 22+** (see `.nvmrc`) and **pnpm 10+**. The repo is a pnpm w
 | `provenance/` | Three-actor event log |
 | `schema/` | JSON schemas for transcripts, cues, frames |
 | `evals/` | Golden-set and harness eval suites |
-| `web/` | Web UI (v0.2 milestone) |
+| `web/` | Web UI (upcoming milestone) |
 
 ## Workflow
 
