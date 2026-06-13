@@ -1,6 +1,6 @@
 # compost
 
-**Local-first, AI-first research analysis harness for coding agents and humans.**
+**Local-first, AI-ready research analysis harness for coding agents and humans.**
 
 Drop interview recordings and legacy research files (PDF, DOCX, PPTX, CSV, XLSX, TXT) into a *seed*. Compost transcribes audio with descriptive cues — typed silences, laughter, sighs, prosody — diarized by speaker, and normalizes legacy documents into the same shape. Everything is embedded locally and made searchable. A coding agent (Claude Code) reasons over the corpus through typed tools; every highlight, code, and theme it suggests carries three-actor provenance and stays a `[draft]` until a researcher endorses it.
 
