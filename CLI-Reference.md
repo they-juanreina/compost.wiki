@@ -65,7 +65,8 @@ Codebooks are the **interpretive lenses** codes belong to (ADR 0001): two resear
 | `compost codebook list` | List the seed's codebooks (newest activity first) | |
 | `compost codebook migrate` | Stamp pre-codebook codes with the primary frame | `--apply` (default dry-run) |
 | `compost codebook migrate-ids` | Qualify legacy `C-<slug>` ids → `C-<codebook>/<slug>` + namespace files | `--apply` (refuses on a dirty git tree; `--force`) |
-| `compost codebook merge\|fork\|import` | Fold / branch / share codebooks (stubs — tracked in #269) | |
+| `compost codebook duplicate <source> <new-name>` | Copy a codebook as a new independent lens (definitions + lineage travel; evidence re-grounds locally) | `--from <seed>` (reuse a validated frame from another study) |
+| `compost codebook merge <from> <into>` | Fold one lens into another — re-home codes keep-distinct, reject-archive the source | `--apply` (default dry-run; refuses on a dirty git tree, `--force`) |
 | `compost category new <name>` | Create a category (a codebook-internal grouping of codes) | `--definition`, `--codebook <ref>` |
 | `compost category link <code> <category>` | Link a code to a category (one `is_primary` home per code) | `--primary` / `--no-primary` (axial) |
 | `compost category unlink <code> <category>` | Remove a code↔category link (append-only archive) | |
@@ -83,4 +84,4 @@ Codebooks are the **interpretive lenses** codes belong to (ADR 0001): two resear
 
 ## Stubs (not implemented yet)
 
-`compost serve` (the web UI surface), `compost query`, `compost synthesize`, and `compost codebook merge|fork|import` — they print a stub notice pointing at their tracking issues.
+`compost serve` (the web UI surface), `compost query`, and `compost synthesize` — they print a stub notice pointing at their tracking issues.

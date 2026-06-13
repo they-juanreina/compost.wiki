@@ -61,7 +61,7 @@ Your studies themselves live wherever you create them — a `Seeds/` folder insi
 
 ## 4. Install the plugin (optional, for Claude Code / Cowork)
 
-The plugin gives you slash commands (`/compost-setup`, `/compost-ingest`, `/compost-status`, `/compost-chat`, `/compost-tag`, `/compost-blame`) and MCP tools so an agent can drive compost. It does **not** bundle the CLI, so steps 1–2 come first.
+The plugin gives you slash commands (`/compost-setup`, `/compost-ingest`, `/compost-status`, `/compost-chat`, `/compost-tag`, `/compost-blame`, `/compost-codebook`) plus skills (thematic-coding, pattern-coding, codebook-lenses, intercoder-agreement, saturation-analysis, journey-mapping, querying-research-knowledge) and MCP tools so an agent can drive compost. It does **not** bundle the CLI, so steps 1–2 come first.
 
 - **Claude Code:** `claude plugins add compost`
 - **Cowork:** install from the Cowork registry

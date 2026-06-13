@@ -173,7 +173,7 @@ Un-endorsed AI content is marked `[draft]` in reports.
 Three surfaces, one engine:
 
 1. **Bash (any coding agent)** — every operation is a `compost` subcommand emitting JSON. Exit codes are meaningful: `0` ok, `1` error, `2` transcriber down/model missing, `3` insufficient evidence.
-2. **Claude Code plugin** — slash commands plus skills (querying-research-knowledge, thematic-coding, journey-mapping, saturation-analysis).
+2. **Claude Code plugin** — slash commands plus skills (compost-setup, thematic-coding, pattern-coding, codebook-lenses, intercoder-agreement, saturation-analysis, journey-mapping, querying-research-knowledge).
 3. **MCP server** — typed tools wrapping the CLI (`compost_status`, `compost_blame`, `compost_export` read-only; `compost_ingest`, `compost_transcribe` as mutations). Point any MCP client at `node plugin/dist/mcp/server.js`.
 
 See the [agent integration tutorial](https://github.com/they-juanreina/compost/blob/main/docs/tutorials/agent-integration.md).
@@ -181,7 +181,6 @@ See the [agent integration tutorial](https://github.com/they-juanreina/compost/b
 ## What's not here yet
 
 - `compost serve` (web UI), `query`, and `synthesize` are stubs — the web UI is the next milestone.
-- `compost codebook merge | fork | import` are stubs; the qualified-id foundation they build on shipped in v0.2.0 (tracked in #269).
 - The cross-encoder rerank stage is implemented and tested but has no CLI caller yet; `search`/`chat` return RRF-fused results directly.
 
 Next: the [CLI Reference](CLI-Reference) for every command, or [FAQ and Troubleshooting](FAQ-and-Troubleshooting) if something misbehaves.
